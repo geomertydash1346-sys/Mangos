@@ -1,0 +1,9 @@
+{
+  "name": "MANGOS",
+  "short_name": "MANGOS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#87CEEB",
+  "theme_color": "#87CEEB"
+}
