@@ -1,0 +1,13 @@
+<script>
+  if (window.getDigitalGoodsService !== undefined) {
+    const scene = document.querySelector('a-scene');
+
+    if (scene.hasLoaded) {
+      scene.enterVR();
+    } else {
+      scene.addEventListener('renderstart', () => {
+        scene.enterVR();
+      }, { once: true });
+    }
+  }
+</script>
