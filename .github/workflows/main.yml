@@ -1,0 +1,30 @@
+name: Build MANGOS APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Bubblewrap
+        run: npm install -g @meta-quest/bubblewrap-cli@1.24.1
+
+      - name: Prepare Android project
+        run: |
+          mkdir mangos-build
+          cd mangos-build
+          bubblewrap init --manifest=https://geomertydash1346-sys.github.io/manifest.webmanifest --metaquest --directory .
+
+      - name: Build APK
+        run: |
+          cd mangos-build
+          bubblewrap build
